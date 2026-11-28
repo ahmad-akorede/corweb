@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/Button";
@@ -54,8 +53,10 @@ export function SolutionsEcosystem() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.4, delay: index * 0.04 }}
           >
-            <Link
-              href={product.href}
+            <a
+              href={product.website}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group flex h-full flex-col overflow-hidden border border-border bg-surface transition-colors hover:border-accent/35 hover:bg-white"
             >
               <div className="relative aspect-[16/10] overflow-hidden">
@@ -79,7 +80,7 @@ export function SolutionsEcosystem() {
                   {product.summary}
                 </p>
               </div>
-            </Link>
+            </a>
           </motion.li>
         ))}
       </ul>

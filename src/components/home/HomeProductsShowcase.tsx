@@ -45,7 +45,7 @@ function FeaturedProduct({
           {product.summary}
         </p>
         <div className="mt-8">
-          <Button href={product.href} variant="secondary" size="lg">
+          <Button href={product.website} variant="secondary" size="lg">
             Explore {product.name}
           </Button>
         </div>
@@ -125,8 +125,10 @@ export function HomeProductsShowcase() {
               <ul className="mt-5 space-y-4">
                 {categoryProducts.map((product) => (
                   <li key={product.id}>
-                    <Link
-                      href={product.href}
+                    <a
+                      href={product.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="group flex items-start gap-4"
                     >
                       <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl">
@@ -146,7 +148,7 @@ export function HomeProductsShowcase() {
                           {product.summary}
                         </p>
                       </div>
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>

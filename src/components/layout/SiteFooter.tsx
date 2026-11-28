@@ -3,7 +3,7 @@ import { BrandMark } from "@/components/layout/BrandMark";
 import { Container } from "@/components/ui/Container";
 import { company } from "@/data/company";
 import { footerNavigation } from "@/data/navigation";
-import { productCategories, products } from "@/data/products";
+import { products } from "@/data/products";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -66,29 +66,27 @@ export function SiteFooter() {
               <h2 className="font-heading text-xs font-semibold tracking-[0.14em] text-white/45 uppercase">
                 Innovations
               </h2>
-              <ul className="mt-5 space-y-4">
-                {productCategories.map((category) => {
-                  const names = products
-                    .filter((product) => product.category === category.id)
-                    .map((product) => product.name)
-                    .join(" · ");
-
-                  return (
-                    <li key={category.id}>
-                      <Link
-                        href={`/products/#${category.id}`}
-                        className="block transition-colors hover:text-white"
-                      >
-                        <span className="block text-sm font-medium text-white/90">
-                          {category.label}
-                        </span>
-                        <span className="mt-1 block text-xs leading-relaxed text-white/45">
-                          {names}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
+              <ul className="mt-5 space-y-3">
+                {products.map((product) => (
+                  <li key={product.id}>
+                    <a
+                      href={product.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-white/70 transition-colors hover:text-white"
+                    >
+                      {product.name}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <Link
+                    href="/products/"
+                    className="text-sm font-medium text-accent transition-colors hover:text-white"
+                  >
+                    View all innovations
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>

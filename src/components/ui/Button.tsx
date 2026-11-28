@@ -58,6 +58,33 @@ export function Button({
 
   if ("href" in props && props.href) {
     const { href, ...linkProps } = props;
+    const external =
+      href.startsWith("http://") ||
+      href.startsWith("https://") ||
+      href.startsWith("mailto:");
+
+    if (external) {
+      const { target, rel, ...anchorProps } = linkProps as {
+        target?: string;
+        rel?: string;
+      } & Record<string, unknown>;
+
+      return (
+        <a
+          href={href}
+          className={classes}
+          target={target ?? (href.startsWith("http") ? "_blank" : undefined)}
+          rel={
+            rel ??
+            (href.startsWith("http") ? "noopener noreferrer" : undefined)
+          }
+          {...anchorProps}
+        >
+          {children}
+        </a>
+      );
+    }
+
     return (
       <Link href={href} className={classes} {...linkProps}>
         {children}

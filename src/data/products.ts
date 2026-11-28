@@ -12,13 +12,22 @@ export interface Product {
   slug: string;
   category: ProductCategoryId;
   summary: string;
+  /** Internal innovations page anchor / portfolio route */
   href: string;
+  /** External product website */
+  website: string;
   image: string;
   featured?: boolean;
   /** When false, product is omitted from the homepage portfolio. */
   showOnHome?: boolean;
   headline?: string;
   tagline?: string;
+  /** Overlay domains shown on innovation cards */
+  domains?: string;
+  /** Capability chips on innovation cards */
+  tags?: string[];
+  /** Accent colour for card edge / label */
+  accent?: string;
 }
 
 export const productCategories: ProductCategory[] = [
@@ -52,8 +61,12 @@ export const products: Product[] = [
     summary:
       "Modern core banking infrastructure for microfinance institutions and cooperatives.",
     href: "/products/#primax",
+    website: "https://primax.com.ng/",
     image: "/images/products/primax.jpg",
     featured: true,
+    domains: "Finance · Banking · Infrastructure",
+    tags: ["Core Banking", "MFIs", "Cooperatives", "Lending"],
+    accent: "#4778C7",
   },
   {
     id: "andala",
@@ -64,26 +77,40 @@ export const products: Product[] = [
     summary:
       "A smarter way to collect payments, manage commerce and grow digital businesses.",
     href: "/products/#andala",
+    website: "https://andala.com.ng/",
     image: "/images/products/andala.jpg",
     featured: true,
+    domains: "Commerce · Payments · Technology",
+    tags: ["Invoices", "Online Store", "Ticketing", "Crowdfunding"],
+    accent: "#1C1C5C",
   },
   {
     id: "medovah",
     name: "Medovah",
     slug: "medovah",
     category: "enterprise",
+    headline: "Healthcare. Connected.",
     summary: "Enterprise software platform within the Cordova business suite.",
     href: "/products/#medovah",
+    website: "https://www.medovva.com/",
     image: "/images/products/medovah.jpg",
+    domains: "Healthcare · Enterprise · Technology",
+    tags: ["Health Records", "Care Delivery", "Enterprise"],
+    accent: "#3A67B3",
   },
   {
     id: "tarova",
     name: "TAROVA",
     slug: "tarova",
     category: "commerce",
+    headline: "Commerce and mobility.",
     summary: "Commerce and mobility product within the Cordova portfolio.",
     href: "/products/#tarova",
+    website: "https://tarova.com.ng/",
     image: "/images/products/tarova.jpg",
+    domains: "Commerce · Mobility · Technology",
+    tags: ["Commerce", "Mobility", "Digital"],
+    accent: "#101828",
   },
 ];
 
