@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Inter, Ubuntu } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { company } from "@/data/company";
@@ -11,9 +11,10 @@ const inter = Inter({
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const ubuntu = Ubuntu({
+  variable: "--font-ubuntu",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "700"],
   display: "swap",
 });
 
@@ -22,10 +23,10 @@ export const metadata: Metadata = {
     default: `${company.legalName} | ${company.headline}`,
     template: `%s | ${company.shortName}`,
   },
-  description: company.supportingStatement,
+  description: company.about.description,
   openGraph: {
     title: company.legalName,
-    description: company.supportingStatement,
+    description: company.about.description,
     siteName: company.legalName,
     type: "website",
   },
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${manrope.variable} h-full antialiased`}
+      className={`${inter.variable} ${ubuntu.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white font-sans text-navy">
         <SiteHeader />

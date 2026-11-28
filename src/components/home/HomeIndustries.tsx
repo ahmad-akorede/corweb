@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Section } from "@/components/ui/Section";
+import { company } from "@/data/company";
 import { industries } from "@/data/industries";
 import { cn } from "@/lib/cn";
 
@@ -12,67 +12,51 @@ export function HomeIndustries() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <Section id="industries" tone="surface">
-      <div className="mb-12 flex flex-col gap-6 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
+    <Section id="industries" tone="surface" className="lg:py-28">
+      <div className="mb-12 grid gap-6 lg:mb-16 lg:grid-cols-12 lg:items-end">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
+          viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.45 }}
-          className="max-w-2xl"
+          className="lg:col-span-7"
         >
-          <p className="mb-3 text-xs font-medium tracking-[0.16em] text-accent uppercase">
-            Industries
+          <p className="text-eyebrow mb-4 text-accent">
+            {company.industriesIntro.eyebrow}
           </p>
-          <h2 className="font-heading text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
-            Technology shaped for sector realities
+          <h2 className="font-heading text-display max-w-[14ch]">
+            {company.industriesIntro.headline}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-            Cordova works across industries where software, infrastructure and
-            digital systems need to align with how organisations actually
-            operate.
-          </p>
         </motion.div>
-        <Link
-          href="/industries/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-accent"
-        >
-          Explore industries
-          <ArrowUpRight className="h-4 w-4" />
-        </Link>
+        <p className="text-body max-w-sm text-muted lg:col-span-5 lg:justify-self-end lg:text-right">
+          {company.industriesIntro.description}
+        </p>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-6">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:gap-4">
         {industries.map((industry, index) => (
           <Link
             key={industry.id}
             href={industry.href}
             className={cn(
-              "group overflow-hidden rounded-[1.5rem] bg-white shadow-[0_10px_30px_rgba(16,24,40,0.04)] transition-transform duration-300 hover:-translate-y-0.5",
-              index < 2 ? "xl:col-span-3" : "xl:col-span-2",
+              "group relative min-h-[14rem] overflow-hidden rounded-[1.35rem] lg:min-h-[17rem]",
+              index === 0 || index === 1
+                ? "lg:col-span-6"
+                : "lg:col-span-4",
             )}
           >
-            <div
-              className={cn(
-                "relative overflow-hidden",
-                index < 2 ? "aspect-[16/10]" : "aspect-[16/11]",
-              )}
-            >
-              <Image
-                src={industry.image}
-                alt=""
-                fill
-                sizes="(max-width: 1280px) 100vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-            </div>
-            <div className="p-5 sm:p-6">
-              <h3 className="font-heading text-xl font-semibold text-navy transition-colors group-hover:text-primary">
+            <Image
+              src={industry.image}
+              alt=""
+              fill
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+              <h3 className="font-heading text-card-title text-white">
                 {industry.name}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {industry.summary}
-              </p>
             </div>
           </Link>
         ))}

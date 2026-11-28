@@ -14,10 +14,10 @@ export function HomeHero() {
     reduceMotion
       ? { initial: false as const, animate: { opacity: 1, y: 0 } }
       : {
-          initial: { opacity: 0, y: 20 },
+          initial: { opacity: 0, y: 18 },
           animate: { opacity: 1, y: 0 },
           transition: {
-            duration: 0.55,
+            duration: 0.5,
             delay,
             ease: [0.22, 1, 0.36, 1] as const,
           },
@@ -26,7 +26,7 @@ export function HomeHero() {
   return (
     <section
       aria-labelledby="home-hero-heading"
-      className="relative isolate min-h-[min(92svh,56rem)] overflow-hidden bg-navy text-white"
+      className="relative isolate overflow-hidden bg-navy text-white"
     >
       <Image
         src={media.hero}
@@ -34,65 +34,91 @@ export function HomeHero() {
         fill
         priority
         sizes="100vw"
-        className="object-cover object-center"
+        className="object-cover object-center opacity-35"
       />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/78 to-navy/45"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-navy/75 via-transparent to-navy/25"
-      />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/92 to-navy/60" />
+      <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-transparent to-navy/40" />
 
-      <Container className="relative flex min-h-[min(92svh,56rem)] items-center py-28 sm:py-32 lg:py-36">
-        <div className="max-w-3xl">
+      <Container className="relative grid items-center gap-10 py-24 sm:py-28 lg:grid-cols-12 lg:gap-6 lg:py-32 xl:py-36">
+        <div className="lg:col-span-5 xl:col-span-5">
           <motion.p
             {...reveal(0)}
-            className="mb-5 text-[11px] font-medium tracking-[0.22em] text-accent uppercase sm:text-xs"
+            className="font-heading text-supporting mb-5 text-white/80"
           >
-            Technology • Engineering • Innovation
-          </motion.p>
-
-          <motion.p
-            {...reveal(0.04)}
-            className="mb-4 font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl"
-          >
-            {company.shortName}
+            {company.supportingHeadline}
           </motion.p>
 
           <motion.h1
             id="home-hero-heading"
-            {...reveal(0.08)}
-            className="font-heading text-[2.4rem] leading-[1.08] font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.6rem] lg:leading-[1.05]"
+            {...reveal(0.06)}
+            className="font-heading text-hero max-w-[11ch] text-white sm:max-w-[14ch]"
           >
             {company.headline}
           </motion.h1>
 
           <motion.p
-            {...reveal(0.14)}
-            className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg"
+            {...reveal(0.12)}
+            className="text-body mt-6 max-w-md text-white/70"
           >
             {company.supportingStatement}
           </motion.p>
 
           <motion.div
-            {...reveal(0.2)}
-            className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+            {...reveal(0.18)}
+            className="mt-9 flex flex-col gap-3 sm:flex-row"
           >
             <Button href="/solutions/" variant="secondary" size="lg">
-              Explore our solutions
+              Explore our capabilities
             </Button>
             <Button
               href="/contact/"
               variant="outline"
               size="lg"
-              className="border-white/30 text-white hover:border-white hover:bg-white/10 hover:text-white"
+              className="border-white/25 text-white hover:border-white hover:bg-white/10 hover:text-white"
             >
-              Talk to our team
+              Let&apos;s talk
             </Button>
           </motion.div>
         </div>
+
+        <motion.div
+          {...reveal(0.22)}
+          className="relative lg:col-span-7 xl:col-span-7"
+        >
+          <div className="pointer-events-none absolute top-1/2 left-1/2 h-[70%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-3xl" />
+          <motion.div
+            className="relative mx-auto w-full max-w-[36rem] origin-top lg:ml-auto lg:max-w-none"
+            style={{ transformOrigin: "50% 0%" }}
+            animate={
+              reduceMotion
+                ? undefined
+                : {
+                    y: [0, 14, 0],
+                    rotate: [-1.6, 1.6, -1.6],
+                  }
+            }
+            transition={
+              reduceMotion
+                ? undefined
+                : {
+                    duration: 5.5,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: 0.4,
+                  }
+            }
+          >
+            <Image
+              src={media.heroOverlay}
+              alt="Intelligent systems in healthcare — Cordova technology concept"
+              width={1024}
+              height={749}
+              priority
+              sizes="(max-width: 1024px) 90vw, 50vw"
+              className="relative z-10 h-auto w-full drop-shadow-[0_32px_70px_rgba(0,0,0,0.55)]"
+            />
+          </motion.div>
+        </motion.div>
       </Container>
     </section>
   );

@@ -7,26 +7,22 @@ export interface ValueProp {
 export const valueProps: ValueProp[] = [
   {
     id: "business-first",
-    title: "Business-first thinking",
-    summary:
-      "We start with the operational reality of your organisation, then engineer technology that serves it.",
+    title: "Business First",
+    summary: "We understand before we build.",
   },
   {
     id: "engineering-excellence",
-    title: "Engineering excellence",
-    summary:
-      "Careful architecture, disciplined delivery and software designed to remain dependable as requirements grow.",
+    title: "Engineering Excellence",
+    summary: "Thoughtful architecture. Dependable software.",
   },
   {
-    id: "industry-understanding",
-    title: "Industry understanding",
-    summary:
-      "Context matters. We design with an appreciation for the domains our platforms are expected to support.",
+    id: "industry-insight",
+    title: "Industry Insight",
+    summary: "Technology shaped by real-world needs.",
   },
   {
-    id: "long-term-partnership",
-    title: "Long-term technology partnership",
-    summary:
-      "We build for continuity — systems and relationships intended to support progress over time.",
+    id: "built-for-partnership",
+    title: "Built for Partnership",
+    summary: "We grow with the organisations we serve.",
   },
 ];
