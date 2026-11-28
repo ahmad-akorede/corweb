@@ -12,32 +12,30 @@ export interface NavItem {
   children?: NavChild[];
 }
 
-/**
- * Editorial nav naming — distinctive, still scannable.
- * Home → Overview
- * About → Our Story
- * Solutions → Capabilities
- * Products → Platforms
- * Industries → Sectors
- * Our Work → Selected Work
- * Insights → Perspectives
- * Contact → Connect
- */
 export const mainNavigation: NavItem[] = [
-  { label: "Overview", href: "/" },
-  { label: "Our Story", href: "/about/" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about/" },
   { label: "Capabilities", href: "/solutions/" },
   {
-    label: "Platforms",
+    label: "Innovations",
     href: "/products/",
-    children: productCategories.map((category) => ({
-      label: category.label,
-      href: `/products/#${category.id}`,
-      description: products
-        .filter((product) => product.category === category.id)
-        .map((product) => product.name)
-        .join(", "),
-    })),
+    children: productCategories
+      .map((category) => {
+        const categoryProducts = products.filter(
+          (product) => product.category === category.id,
+        );
+
+        if (categoryProducts.length === 0) {
+          return null;
+        }
+
+        return {
+          label: category.label,
+          href: `/products/#${category.id}`,
+          description: categoryProducts.map((product) => product.name).join(", "),
+        };
+      })
+      .filter((item): item is NavChild => item != null),
   },
   // { label: "Sectors", href: "/industries/" },
   // { label: "Selected Work", href: "/our-work/" },
@@ -47,14 +45,14 @@ export const mainNavigation: NavItem[] = [
 
 export const footerNavigation = {
   company: [
-    { label: "Our Story", href: "/about/" },
-    { label: "Selected Work", href: "/our-work/" },
-    { label: "Perspectives", href: "/insights/" },
+    { label: "About", href: "/about/" },
+    // { label: "Selected Work", href: "/our-work/" },
+    // { label: "Perspectives", href: "/insights/" },
     { label: "Connect", href: "/contact/" },
   ],
   offerings: [
     { label: "Capabilities", href: "/solutions/" },
-    { label: "Platforms", href: "/products/" },
-    { label: "Sectors", href: "/industries/" },
+    { label: "Innovations", href: "/products/" },
+    // { label: "Sectors", href: "/industries/" },
   ],
 } as const;

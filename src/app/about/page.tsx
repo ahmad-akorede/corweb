@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { AboutApproach } from "@/components/about/AboutApproach";
 import { AboutCta } from "@/components/about/AboutCta";
-import { AboutEcosystem } from "@/components/about/AboutEcosystem";
 import { AboutHero } from "@/components/about/AboutHero";
 import { AboutMissionVision } from "@/components/about/AboutMissionVision";
 import { AboutValues } from "@/components/about/AboutValues";
@@ -27,7 +26,6 @@ export default function AboutPage() {
       <AboutApproach />
       <AboutMissionVision />
       <AboutValues />
-      <AboutEcosystem />
       <AboutCta />
     </>
   );

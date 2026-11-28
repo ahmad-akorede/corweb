@@ -210,16 +210,7 @@ export const solutionsPage = {
     headline: "Engineering capabilities. Real-world platforms.",
     description:
       "Our engineering expertise also powers a growing portfolio of technology products designed to address practical challenges across industries.",
-    productIds: [
-      "primax",
-      "dovacore",
-      "amanahcore",
-      "connectify",
-      "andala",
-      "cordova-erp",
-      "medovah",
-      "tarova",
-    ],
+    productIds: ["primax", "andala", "medovah", "tarova"],
     cta: { label: "Explore our products", href: "/products/" },
   },
   cta: {

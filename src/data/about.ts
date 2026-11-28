@@ -91,29 +91,6 @@ export const aboutPage = {
       },
     ],
   },
-  ecosystem: {
-    eyebrow: "What we are building",
-    headline: "One engineering vision. Multiple possibilities.",
-    description:
-      "From financial infrastructure to enterprise software and digital platforms, our products reflect a shared commitment to solving important problems through technology.",
-    groups: [
-      {
-        id: "fintech",
-        label: "Financial Technology",
-        productIds: ["primax"],
-      },
-      {
-        id: "enterprise",
-        label: "Enterprise & Healthcare",
-        productIds: ["cordova-erp", "medovah"],
-      },
-      {
-        id: "commerce",
-        label: "Commerce & Mobility",
-        productIds: ["andala", "tarova"],
-      },
-    ],
-  },
   cta: {
     headline: "Let's engineer what's next.",
     description:

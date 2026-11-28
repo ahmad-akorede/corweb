@@ -64,7 +64,7 @@ export function SiteFooter() {
 
             <div>
               <h2 className="font-heading text-xs font-semibold tracking-[0.14em] text-white/45 uppercase">
-                Platforms
+                Innovations
               </h2>
               <ul className="mt-5 space-y-4">
                 {productCategories.map((category) => {

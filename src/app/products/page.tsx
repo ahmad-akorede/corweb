@@ -3,16 +3,16 @@ import { PlaceholderPage } from "@/components/content/PlaceholderPage";
 import { productCategories, products } from "@/data/products";
 
 export const metadata: Metadata = {
-  title: "Products",
+  title: "Innovations",
   description:
-    "Discover Cordova products across financial technology, enterprise software, commerce and mobility.",
+    "Discover Cordova innovations across financial technology, enterprise software, commerce and mobility.",
 };
 
 export default function ProductsPage() {
   return (
     <PlaceholderPage
-      eyebrow="Products"
-      title="Platforms across finance, enterprise and commerce"
+      eyebrow="Innovations"
+      title="Innovations across finance, enterprise and commerce"
       description="Cordova’s product portfolio is organised by domain and managed from a single source of truth for consistent presentation across the site."
     >
       <div className="space-y-12">
@@ -20,6 +20,10 @@ export default function ProductsPage() {
           const categoryProducts = products.filter(
             (product) => product.category === category.id,
           );
+
+          if (categoryProducts.length === 0) {
+            return null;
+          }
 
           return (
             <section
