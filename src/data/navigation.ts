@@ -1,5 +1,4 @@
 import { productCategories, products } from "@/data/products";
-import { solutions } from "@/data/solutions";
 
 export interface NavChild {
   label: string;
@@ -13,20 +12,23 @@ export interface NavItem {
   children?: NavChild[];
 }
 
+/**
+ * Editorial nav naming — distinctive, still scannable.
+ * Home → Overview
+ * About → Our Story
+ * Solutions → Capabilities
+ * Products → Platforms
+ * Industries → Sectors
+ * Our Work → Selected Work
+ * Insights → Perspectives
+ * Contact → Connect
+ */
 export const mainNavigation: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about/" },
+  { label: "Overview", href: "/" },
+  { label: "Our Story", href: "/about/" },
+  { label: "Capabilities", href: "/solutions/" },
   {
-    label: "Solutions",
-    href: "/solutions/",
-    children: solutions.map((solution) => ({
-      label: solution.name,
-      href: `/solutions/#${solution.slug}`,
-      description: solution.summary,
-    })),
-  },
-  {
-    label: "Products",
+    label: "Platforms",
     href: "/products/",
     children: productCategories.map((category) => ({
       label: category.label,
@@ -37,22 +39,22 @@ export const mainNavigation: NavItem[] = [
         .join(", "),
     })),
   },
-  { label: "Industries", href: "/industries/" },
-  { label: "Our Work", href: "/our-work/" },
-  { label: "Insights", href: "/insights/" },
-  { label: "Contact", href: "/contact/" },
+  // { label: "Sectors", href: "/industries/" },
+  // { label: "Selected Work", href: "/our-work/" },
+  // { label: "Perspectives", href: "/insights/" },
+  { label: "Connect", href: "/contact/" },
 ];
 
 export const footerNavigation = {
   company: [
-    { label: "About", href: "/about/" },
-    { label: "Our Work", href: "/our-work/" },
-    { label: "Insights", href: "/insights/" },
-    { label: "Contact", href: "/contact/" },
+    { label: "Our Story", href: "/about/" },
+    { label: "Selected Work", href: "/our-work/" },
+    { label: "Perspectives", href: "/insights/" },
+    { label: "Connect", href: "/contact/" },
   ],
   offerings: [
-    { label: "Solutions", href: "/solutions/" },
-    { label: "Products", href: "/products/" },
-    { label: "Industries", href: "/industries/" },
+    { label: "Capabilities", href: "/solutions/" },
+    { label: "Platforms", href: "/products/" },
+    { label: "Sectors", href: "/industries/" },
   ],
 } as const;

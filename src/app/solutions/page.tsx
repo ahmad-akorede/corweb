@@ -1,36 +1,28 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/content/PlaceholderPage";
-import { solutions } from "@/data/solutions";
+import { SolutionsCapabilities } from "@/components/solutions/SolutionsCapabilities";
+import { SolutionsCta } from "@/components/solutions/SolutionsCta";
+import { SolutionsEcosystem } from "@/components/solutions/SolutionsEcosystem";
+import { SolutionsHero } from "@/components/solutions/SolutionsHero";
+import { SolutionsIndustries } from "@/components/solutions/SolutionsIndustries";
+import { SolutionsIntro } from "@/components/solutions/SolutionsIntro";
+import { SolutionsProcess } from "@/components/solutions/SolutionsProcess";
 
 export const metadata: Metadata = {
-  title: "Solutions",
+  title: "Solutions | Software Engineering & Technology Infrastructure",
   description:
-    "Explore Cordova solutions spanning software engineering, financial technology, enterprise systems and digital transformation.",
+    "Explore Cordova's software engineering, financial technology infrastructure, enterprise software, API integration and digital transformation solutions.",
 };
 
 export default function SolutionsPage() {
   return (
-    <PlaceholderPage
-      eyebrow="Solutions"
-      title="Engineering solutions for complex business needs"
-      description="Our solution areas cover software engineering, financial technology, enterprise platforms, digital transformation and systems integration."
-    >
-      <ul className="grid gap-6 sm:grid-cols-2">
-        {solutions.map((solution) => (
-          <li
-            key={solution.id}
-            id={solution.slug}
-            className="scroll-mt-28 border-t border-border pt-5"
-          >
-            <h2 className="font-heading text-xl font-semibold text-navy">
-              {solution.name}
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              {solution.summary}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </PlaceholderPage>
+    <>
+      <SolutionsHero />
+      <SolutionsIntro />
+      <SolutionsCapabilities />
+      <SolutionsProcess />
+      <SolutionsIndustries />
+      <SolutionsEcosystem />
+      <SolutionsCta />
+    </>
   );
 }

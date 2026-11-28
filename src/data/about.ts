@@ -100,7 +100,7 @@ export const aboutPage = {
       {
         id: "fintech",
         label: "Financial Technology",
-        productIds: ["primax", "dovacore", "amanahcore", "connectify"],
+        productIds: ["primax"],
       },
       {
         id: "enterprise",
