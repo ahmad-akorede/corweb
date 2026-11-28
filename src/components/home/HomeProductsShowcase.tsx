@@ -112,7 +112,7 @@ export function HomeProductsShowcase() {
         {secondaryCategoryOrder.map((categoryId) => {
           const category = productCategories.find((item) => item.id === categoryId);
           const categoryProducts = getProductsByCategory(categoryId).filter(
-            (product) => !product.featured,
+            (product) => !product.featured && product.showOnHome !== false,
           );
 
           if (!category || categoryProducts.length === 0) {

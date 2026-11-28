@@ -15,6 +15,8 @@ export interface Product {
   href: string;
   image: string;
   featured?: boolean;
+  /** When false, product is omitted from the homepage portfolio. */
+  showOnHome?: boolean;
   headline?: string;
   tagline?: string;
 }
@@ -66,6 +68,46 @@ export const products: Product[] = [
     featured: true,
   },
   {
+    id: "dovacore",
+    name: "DovaCORE",
+    slug: "dovacore",
+    category: "fintech",
+    summary: "Core financial technology infrastructure built for institutional use.",
+    href: "/products/#dovacore",
+    image: "/images/products/dovacore.jpg",
+    showOnHome: false,
+  },
+  {
+    id: "amanahcore",
+    name: "AmanahCORE",
+    slug: "amanahcore",
+    category: "fintech",
+    summary: "Financial technology platform focused on specialised core operations.",
+    href: "/products/#amanahcore",
+    image: "/images/products/amanahcore.jpg",
+    showOnHome: false,
+  },
+  {
+    id: "connectify",
+    name: "Connectify",
+    slug: "connectify",
+    category: "fintech",
+    summary: "Connectivity and integration layer for financial technology systems.",
+    href: "/products/#connectify",
+    image: "/images/products/connectify.jpg",
+    showOnHome: false,
+  },
+  {
+    id: "cordova-erp",
+    name: "Cordova ERP",
+    slug: "cordova-erp",
+    category: "enterprise",
+    summary: "Enterprise resource planning software for business operations.",
+    href: "/products/#cordova-erp",
+    image: "/images/products/cordova-erp.jpg",
+    showOnHome: false,
+  },
+  {
     id: "medovah",
     name: "Medovah",
     slug: "medovah",
@@ -93,10 +135,20 @@ export function getSecondaryProducts(): Product[] {
   return products.filter((product) => !product.featured);
 }
 
+export function getHomeSecondaryProducts(): Product[] {
+  return products.filter(
+    (product) => !product.featured && product.showOnHome !== false,
+  );
+}
+
 export function getProductsByCategory(category: ProductCategoryId): Product[] {
   return products.filter((product) => product.category === category);
 }
 
 export function getProductBySlug(slug: string): Product | undefined {
   return products.find((product) => product.slug === slug);
+}
+
+export function getProductById(id: string): Product | undefined {
+  return products.find((product) => product.id === id);
 }
