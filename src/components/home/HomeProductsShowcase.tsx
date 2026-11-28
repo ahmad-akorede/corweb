@@ -20,6 +20,7 @@ const secondaryCategoryOrder: ProductCategoryId[] = [
   "fintech",
   "enterprise",
   "commerce",
+  "education",
 ];
 
 function FeaturedProduct({

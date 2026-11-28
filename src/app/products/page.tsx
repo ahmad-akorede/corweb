@@ -7,7 +7,7 @@ import { InnovationsPhilosophy } from "@/components/innovations/InnovationsPhilo
 export const metadata: Metadata = {
   title: "Innovations",
   description:
-    "Explore Cordova innovations — PRIMAX, ANDALA, Medovah and TAROVA — purpose-built platforms across finance, enterprise, commerce and mobility.",
+    "Explore Cordova innovations — PRIMAX, ANDALA, U-Journal, Medovah and TAROVA — purpose-built platforms across finance, education, enterprise, commerce and mobility.",
 };
 
 export default function ProductsPage() {

@@ -1,11 +1,11 @@
 export const innovationsPage = {
   hero: {
     eyebrow: "Cordova · Our Innovations",
-    headlineLead: "We build",
-    headlineTrail: "what comes next.",
+    headlineLead: "We engineer",
+    headlineTrail: "what's possible.",
     description:
-      "From financial infrastructure to commerce and enterprise platforms, Cordova turns ideas into technology designed for the real world.",
-    metaLeft: "Finance · Enterprise · Commerce",
+      "From financial infrastructure to academic publishing, commerce and enterprise platforms, Cordova turns ideas into technology designed for the real world.",
+    metaLeft: "Finance · Education · Enterprise · Commerce",
     metaRight: "Explore what we've built",
   },
   philosophy: {
@@ -17,8 +17,8 @@ export const innovationsPage = {
     description:
       "Our innovation ecosystem brings together software engineering, product design and industry expertise. Every solution we build starts with a problem worth solving.",
     stats: [
-      { value: "04", label: "Innovation platforms" },
-      { value: "03", label: "Core disciplines" },
+      { value: "05", label: "Innovation platforms" },
+      { value: "04", label: "Core disciplines" },
       { value: "∞", label: "Possibilities ahead" },
       { value: "01", label: "Shared ambition" },
     ],

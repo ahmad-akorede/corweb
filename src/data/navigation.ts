@@ -18,7 +18,7 @@ export const mainNavigation: NavItem[] = [
   // { label: "Sectors", href: "/industries/" },
   // { label: "Selected Work", href: "/our-work/" },
   // { label: "Perspectives", href: "/insights/" },
-  { label: "Connect", href: "/contact/" },
+  { label: "Contact", href: "/contact/" },
 ];
 
 export const footerNavigation = {
@@ -26,7 +26,7 @@ export const footerNavigation = {
     { label: "About", href: "/about/" },
     // { label: "Selected Work", href: "/our-work/" },
     // { label: "Perspectives", href: "/insights/" },
-    { label: "Connect", href: "/contact/" },
+    { label: "Contact", href: "/contact/" },
   ],
   offerings: [
     { label: "Capabilities", href: "/solutions/" },

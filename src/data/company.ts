@@ -20,7 +20,7 @@ export const company = {
     eyebrow: "Our technology portfolio",
     headline: "Our ideas. Your next advantage.",
     description:
-      "A portfolio of purpose-built platforms solving real problems across industries.",
+      "A portfolio of purpose-built platforms across finance, education, enterprise and commerce.",
   },
   industriesIntro: {
     eyebrow: "Where we make a difference",

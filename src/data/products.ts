@@ -1,4 +1,8 @@
-export type ProductCategoryId = "fintech" | "enterprise" | "commerce";
+export type ProductCategoryId =
+  | "fintech"
+  | "enterprise"
+  | "commerce"
+  | "education";
 
 export interface ProductCategory {
   id: ProductCategoryId;
@@ -49,6 +53,12 @@ export const productCategories: ProductCategory[] = [
     description:
       "Digital products that support commerce experiences and mobility services.",
   },
+  {
+    id: "education",
+    label: "Education and Research",
+    description:
+      "Academic platforms that support scholarly publishing, research workflows and institutional knowledge.",
+  },
 ];
 
 export const products: Product[] = [
@@ -83,6 +93,27 @@ export const products: Product[] = [
     domains: "Commerce · Payments · Technology",
     tags: ["Invoices", "Online Store", "Ticketing", "Crowdfunding"],
     accent: "#1C1C5C",
+  },
+  {
+    id: "ujournal",
+    name: "U-Journal",
+    slug: "ujournal",
+    category: "education",
+    headline: "Scholarly publishing. Fully managed.",
+    summary:
+      "A university journal management system that streamlines manuscript submission, peer review, editorial workflow and publication for academic institutions.",
+    href: "/products/#ujournal",
+    website: "https://ujournal.com.ng/",
+    image: "/images/products/ujournal.jpg",
+    featured: true,
+    domains: "Education · Research · Publishing",
+    tags: [
+      "Submissions",
+      "Peer Review",
+      "Editorial Workflow",
+      "Issue Publishing",
+    ],
+    accent: "#2B5EA8",
   },
   {
     id: "medovah",

@@ -15,6 +15,7 @@ export const media = {
   products: {
     primax: "/images/products/primax.jpg",
     andala: "/images/products/andala.jpg",
+    ujournal: "/images/products/ujournal.jpg",
     medovah: "/images/products/medovah.jpg",
     tarova: "/images/products/tarova.jpg",
   },
