@@ -17,10 +17,11 @@ export function AboutCta() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 opacity-[0.08]"
         style={{
-          background:
-            "radial-gradient(ellipse 55% 70% at 100% 0%, rgba(71,120,199,0.35), transparent 55%), radial-gradient(ellipse 40% 50% at 0% 100%, rgba(16,24,40,0.35), transparent 50%)",
+          backgroundImage:
+            "linear-gradient(to right, rgba(255,255,255,0.9) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.9) 1px, transparent 1px)",
+          backgroundSize: "72px 72px",
         }}
       />
 
@@ -30,18 +31,20 @@ export function AboutCta() {
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.5 }}
-          className="max-w-3xl"
+          className="grid gap-10 lg:grid-cols-12 lg:items-end"
         >
-          <h2
-            id="about-cta-heading"
-            className="font-heading text-display max-w-[14ch] text-white"
-          >
-            {cta.headline}
-          </h2>
-          <p className="text-body mt-5 max-w-lg text-white/70">
-            {cta.description}
-          </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="lg:col-span-8">
+            <h2
+              id="about-cta-heading"
+              className="font-heading text-display max-w-[12ch] text-white"
+            >
+              {cta.headline}
+            </h2>
+            <p className="text-body mt-5 max-w-lg text-white/70">
+              {cta.description}
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-stretch xl:items-end">
             <Button href={cta.primaryCta.href} variant="secondary" size="lg">
               {cta.primaryCta.label}
             </Button>
