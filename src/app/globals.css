@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cordova-primary: #1c1c5c;
+  --cordova-navy: #101828;
+  --cordova-accent: #4778c7;
+  --cordova-white: #ffffff;
+  --cordova-surface: #f4f6fa;
+  --cordova-muted: #667085;
+  --cordova-border: #e4e7ec;
+  --cordova-primary-hover: #15154a;
+  --cordova-accent-hover: #3a67b3;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--cordova-primary);
+  --color-navy: var(--cordova-navy);
+  --color-accent: var(--cordova-accent);
+  --color-surface: var(--cordova-surface);
+  --color-muted: var(--cordova-muted);
+  --color-border: var(--cordova-border);
+  --color-primary-hover: var(--cordova-primary-hover);
+  --color-accent-hover: var(--cordova-accent-hover);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-manrope);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--cordova-white);
+    color: var(--cordova-navy);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    color: var(--cordova-navy);
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cordova-accent);
+    outline-offset: 2px;
+  }
 }
